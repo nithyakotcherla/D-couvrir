@@ -1,0 +1,26 @@
+# Tasks
+
+- [x] Sync Firebase Configuration & Services
+  - [x] Copy `.env.local` to `developer-admin/`
+  - [x] Copy and refine `firebaseAuth.js` and `firebaseDb.js` in `developer-admin/src/services/`
+  - [x] Extend simulated database support for all entities in `drug-discovery-app/src/services/firebaseDb.js`
+- [x] Implement Routing, Theme, and Authentication layout
+  - [x] Implement `ThemeContext.jsx` in both apps
+  - [x] Implement `ThemeToggle.jsx` in both apps
+  - [x] Add explicit `ThemeSelector.jsx` (Light / Dark segmented switches) in both apps
+  - [x] Update `App.jsx` in both apps for routing, auth checks, and layouts
+  - [x] Implement `Login.jsx` in both apps with theme support
+  - [x] Create dynamic `Navbar.jsx` in `developer-admin/src/components/` and update `drug-discovery-app/src/components/Navbar.jsx`
+- [x] Create New Pages in Drug Discovery App
+  - [x] Implement `Proposal.jsx` view in `drug-discovery-app/src/pages/`
+- [x] Build Developer Admin App Pages
+  - [x] Build `DevAdmin.jsx` (App settings, Sandbox configs, Proposal settings)
+  - [x] Build `DomainAdmin.jsx` (Diseases, Biologics/Proteins, Models/Screenings)
+- [x] Styling & Visual Excellence
+  - [x] Style `developer-admin` index.css for beautiful light and dark modes
+  - [x] Verify light and dark mode variables and aesthetics in both applications
+  - [x] Embed explicit `ThemeSelector` switches directly in all content page headers in both applications
+- [x] Testing & Verification
+  - [x] Add unit testing for database CRUD operations
+  - [x] Run test scripts and builds to check for syntax and linting errors
+  - [x] Setup root-level `firebase.json` and `.firebaserc` multi-project targets config

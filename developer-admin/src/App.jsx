@@ -1,0 +1,128 @@
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { subscribeToAuthChanges } from './services/firebaseAuth';
+import Navbar from './components/Navbar';
+import ThemeToggle from './components/ThemeToggle';
+import Login from './pages/Login';
+import DevAdmin from './pages/DevAdmin';
+import DomainAdmin from './pages/DomainAdmin';
+
+function App() {
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    // Listen to Firebase or simulated auth changes
+    const unsubscribe = subscribeToAuthChanges((user) => {
+      setCurrentUser(user);
+      setAuthLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  if (authLoading) {
+    return (
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100vh',
+        backgroundColor: '#060814',
+        color: '#c084fc',
+        fontFamily: 'sans-serif'
+      }}>
+        {/* Simple spinning molecular loading ring */}
+        <div style={{
+          width: '50px',
+          height: '50px',
+          border: '3px solid rgba(192, 132, 252, 0.1)',
+          borderLeftColor: '#c084fc',
+          borderRadius: '50%',
+          animation: 'spin 1s linear infinite',
+          marginBottom: '16px'
+        }}></div>
+        <p style={{ letterSpacing: '0.05em', fontSize: '0.9rem', color: '#94a3b8' }}>ESTABLISHING SECURE GATEWAY...</p>
+        
+        {/* Simple CSS animation keyframe injector */}
+        <style>{`
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+        `}</style>
+      </div>
+    );
+  }
+
+  const handleAuthSuccess = (user) => {
+    setCurrentUser(user);
+  };
+
+  return (
+    <BrowserRouter>
+      {/* Bioluminescent floating glow elements */}
+      <div className="app-bg-grid"></div>
+      <div className="app-bg-glows">
+        <div className="app-bg-glow-1"></div>
+        <div className="app-bg-glow-2"></div>
+      </div>
+
+      <div className="app-container">
+        {/* Render Navbar only if user is logged in, else floating theme switcher */}
+        {currentUser ? (
+          <Navbar user={currentUser} />
+        ) : (
+          <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 1000 }}>
+            <ThemeToggle />
+          </div>
+        )}
+
+        <main className={currentUser ? 'main-content' : 'auth-main-content'}>
+          <Routes>
+            {/* Public Auth Route */}
+            <Route 
+              path="/login" 
+              element={
+                !currentUser ? (
+                  <Login onAuthSuccess={handleAuthSuccess} />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              } 
+            />
+
+            {/* Protected Developer Settings */}
+            <Route 
+              path="/" 
+              element={
+                currentUser ? (
+                  <DevAdmin />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              } 
+            />
+
+            {/* Protected Domain Directories */}
+            <Route 
+              path="/domain" 
+              element={
+                currentUser ? (
+                  <DomainAdmin />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              } 
+            />
+
+            {/* Fallback Redirect */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;

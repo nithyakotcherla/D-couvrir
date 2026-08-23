@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python virtualenvs
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Local env files
+.env
+.env.local
+
+# Firebase deploy cache
+.firebase/

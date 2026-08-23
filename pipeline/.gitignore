@@ -1,0 +1,15 @@
+env/
+.env
+tests/server.log
+tests/screenshots/
+.dockerignore
+.gcloudignore
+
+# Runtime data / build artifacts - never belong in source control or a
+# deploy image (a fresh deploy should start with an empty database, not
+# ship local dev history).
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+__pycache__/
+*.pyc
